@@ -55,4 +55,387 @@
 
     /* Sticky Top Progress */
     .progress-wrap{
-      position:sticky;top:0;z-index:3
+      position:sticky;top:0;z-index:30;
+      backdrop-filter:blur(12px);
+      background:rgba(11,18,16,0.72);
+      border-bottom:1px solid var(--border);
+      margin:-24px -16px 20px;
+      padding:10px 16px;
+    }
+    .progress-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:12px}
+    .track{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden}
+    .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#6ee7b7);transition:width .35s cubic-bezier(.22,1,.36,1)}
+    .pct{font-size:13px;font-weight:700;color:var(--accent-2);min-width:92px;text-align:left}
+
+    /* Hero Header */
+    .hero{
+      background:var(--card);
+      backdrop-filter:blur(14px);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      animation:fadeUp .45s ease both;
+    }
+    .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 12px;border-radius:999px;
+      background:var(--accent-soft);border:1px solid rgba(52,211,153,0.28);
+      color:var(--accent-2);font-size:12px;font-weight:700;margin-bottom:10px;
+    }
+    h1{margin:0;font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-0.02em}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    .score-box{
+      background:rgba(11,18,16,0.65);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px 18px;
+      text-align:center;
+      min-width:165px;
+    }
+    .score-label{font-size:12px;color:var(--muted)}
+    .score-val{font-size:24px;font-weight:800;color:var(--accent-2);line-height:1.2}
+
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+    .chip,.btn{
+      font-family:inherit;font-size:13px;font-weight:700;
+      border-radius:12px;padding:9px 14px;cursor:pointer;
+      transition:transform .16s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .chip{
+      background:rgba(255,255,255,0.04);
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+    .chip:hover{transform:translateY(-1px);border-color:rgba(52,211,153,0.45)}
+    .chip.active{
+      background:linear-gradient(135deg,var(--accent),#059669);
+      color:#052e16;border-color:transparent;
+      box-shadow:0 8px 20px rgba(16,185,129,0.28);
+    }
+    .btn-primary{
+      margin-right:auto;
+      background:linear-gradient(135deg,#34d399,#10b981);
+      color:#042f2e;border:none;
+      box-shadow:0 10px 24px rgba(16,185,129,0.32);
+    }
+    .btn-primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+    .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+    .btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,0.25)}
+
+    /* Question Cards */
+    #quiz{display:grid;gap:14px;margin-top:18px}
+    .q-card{
+      background:var(--card);
+      backdrop-filter:blur(12px);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 10px 28px rgba(0,0,0,0.22);
+      transition:transform .22s ease, border-color .22s ease;
+      animation:fadeUp .35s ease both;
+    }
+    .q-card:hover{transform:translateY(-2px);border-color:rgba(52,211,153,0.36)}
+    .q-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+    .q-num{
+      font-size:12px;font-weight:800;color:var(--accent-2);
+      background:var(--accent-soft);padding:4px 10px;border-radius:999px;
+    }
+    .q-type{font-size:11px;color:var(--muted);font-weight:700}
+    .q-text{font-size:16.5px;font-weight:700;line-height:1.65;margin:0 0 14px}
+
+    .opts{display:grid;gap:8px}
+    .opt{
+      position:relative;
+      display:flex;align-items:center;gap:10px;
+      padding:11px 14px;
+      border-radius:13px;
+      border:1px solid rgba(255,255,255,0.09);
+      background:rgba(11,18,16,0.5);
+      cursor:pointer;font-size:14.5px;
+      transition:border-color .18s ease, background .18s ease, transform .14s ease;
+    }
+    .opt:hover{border-color:rgba(52,211,153,0.45);background:rgba(16,185,129,0.08)}
+    .opt input{accent-color:var(--accent);width:17px;height:17px;cursor:pointer}
+    .opt.is-correct{background:var(--ok-bg)!important;border-color:var(--ok)!important;color:#dcfce7}
+    .opt.is-wrong{background:var(--bad-bg)!important;border-color:var(--bad)!important;color:#fee2e2}
+
+    .essay-btn{
+      margin-top:4px;
+      background:rgba(16,185,129,0.12);
+      color:var(--accent-2);
+      border:1px solid rgba(52,211,153,0.3);
+      border-radius:12px;padding:9px 14px;
+      font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+      transition:background .2s ease, transform .15s ease;
+    }
+    .essay-btn:hover{background:rgba(16,185,129,0.22);transform:translateY(-1px)}
+
+    .ans-box{
+      display:grid;grid-template-rows:0fr;
+      transition:grid-template-rows .28s ease;
+    }
+    .ans-box.open{grid-template-rows:1fr}
+    .ans-inner{overflow:hidden}
+    .ans-content{
+      margin-top:10px;
+      padding:13px 15px;
+      border-radius:13px;
+      background:rgba(34,197,94,0.1);
+      border:1px solid rgba(34,197,94,0.32);
+      color:#d1fae5;font-size:14.5px;line-height:1.7;
+    }
+
+    /* Toast */
+    .toast{
+      position:fixed;bottom:22px;left:50%;transform:translate(-50%, 24px);
+      background:var(--card-solid);color:var(--text);
+      border:1px solid rgba(52,211,153,0.45);
+      padding:10px 18px;border-radius:999px;
+      font-size:13.5px;font-weight:700;
+      box-shadow:var(--shadow);opacity:0;pointer-events:none;
+      transition:opacity .25s ease, transform .25s ease;z-index:50;
+    }
+    .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(10px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @media (max-width:640px){
+      .btn-primary{margin-right:0;width:100%;justify-content:center}
+      .score-box{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="track"><div class="fill" id="progFill"></div></div>
+      <div class="pct" id="progText">تم حل 0 / 45</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge">🧬 بنك أسئلة تفاعلي • 45 سؤالاً</div>
+          <h1>اختبار تحديد الأحياء</h1>
+          <p class="sub">تصحيح فوري للأسئلة الموضوعية، إجابات نموذجية قابلة للطي للمقالي، وحفظ تلقائي لتقدّمك.</p>
+        </div>
+        <div class="score-box">
+          <div class="score-label">الدرجة الموضوعية</div>
+          <div class="score-val" id="scoreVal">0 / 32</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="chip active" data-filter="all">الكل (45)</button>
+        <button class="chip" data-filter="mcq">اختيار من متعدد (31)</button>
+        <button class="chip" data-filter="tf">صح وخطأ (1)</button>
+        <button class="chip" data-filter="essay">مقالي (13)</button>
+        <button class="btn btn-ghost" id="shuffleBtn" type="button">🔀 خلط</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">↺ إعادة</button>
+        <button class="btn btn-primary" id="checkBtn" type="button">✓ تصحيح الاختبار</button>
+      </div>
+    </header>
+
+    <main id="quiz" aria-live="polite"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const RAW_Q = [
+      {id:1,t:"mcq",q:"ما تركيب جسم شوكيات الجلد؟",o:["هيكل خارجي من الكيتين","هيكل داخلي يتكون من كربونات الكالسيوم","عمود فقري غضروفي","قشور معينية"],a:1},
+      {id:2,t:"mcq",q:"من خصائص الفقاريات: العضلات تستند على:",o:["الغشاء الرامش","الحبل العصبي","العمود الفقري","الهيكل الخارجي"],a:2},
+      {id:3,t:"mcq",q:"ما هو العرف العصبي في الفقاريات؟",o:["وحدة تنقية داخل الكلية","مجموعة من الخلايا تتكون من الحبل العصبي في الفقاريات","غشاء رقيق على جانب الرأس","زوائد نمو متخصصة من الجلد"],a:1},
+      {id:4,t:"mcq",q:"من خصائص الأسماك أن لها فكوكاً تستخدمها في:",o:["السباحة والتوازن","التنفس وتبادل الغازات","التغذية والدفاع عن النفس","اكتشاف الحركة في الماء"],a:2},
+      {id:5,t:"mcq",q:"النفرون هو:",o:["عضو يوفر الغذاء والأكسجين للجنين","وحدة تنقية داخل الكلية تساعد على المحافظة على اتزان الماء والأملاح وتزيل الفضلات","غشاء يسمح بدخول الأكسجين","مجموعة خلايا في الحبل العصبي"],a:1},
+      {id:6,t:"mcq",q:"ما هي وظيفة جهاز الخط الجانبي في الأسماك؟",o:["تنقية الدم","سماع الأصوات","اكتشاف الحركة في الماء والمساعدة على التوازن","تخزين الطاقة"],a:2},
+      {id:7,t:"mcq",q:"من أمثلة الأسماك الغضروفية:",o:["السلمون","سمكة القرش","السردين","البلطي"],a:1},
+      {id:8,t:"mcq",q:"يغطي عيون الضفادع غشاء يسمى:",o:["غشاء الكوريون","غشاء الطبلة","الغشاء الرامش","المشيمة"],a:2},
+      {id:9,t:"mcq",q:"ما هو غشاء الطبلة؟",o:["غشاء يغطي العين","غشاء رقيق خارجي على جانب الرأس","غشاء يحيط بالقلب","وحدة تنقية"],a:1},
+      {id:10,t:"mcq",q:"ما هي وظيفة غشاء الطبلة؟",o:["سماع الأصوات","حماية العين","التنفس","التوازن"],a:0},
+      {id:11,t:"mcq",q:"ما هي وظيفة غشاء الكوريون؟",o:["تخفيف الوزن","يسمح بدخول الأكسجين ويحفظ السائل داخل البويضة","اكتشاف الحركة","العزل"],a:1},
+      {id:12,t:"mcq",q:"في الزواحف، الإخراج يكون عن طريق:",o:["الرئتين","المثانة","الكلى","الجلد"],a:2},
+      {id:13,t:"mcq",q:"تستطيع الأفاعي الشم عن طريق:",o:["الأنف فقط","لسانها","غشاء الطبلة","قشورها"],a:1},
+      {id:14,t:"mcq",q:"القلب في التماسيح مكون من:",o:["حجرتين","ثلاث حجرات","أربع حجرات","حجرة واحدة"],a:2},
+      {id:15,t:"mcq",q:"الريش في الطيور هو:",o:["عظام مجوفة","زوائد نمو متخصصة من الجلد مكونة من الكيراتين","غشاء رقيق","ألياف عضلية"],a:1},
+      {id:16,t:"mcq",q:"الإخراج في الطيور يكون عن طريق:",o:["المثانة البولية","الكلى","الرئتين","القانصة"],a:1},
+      {id:17,t:"mcq",q:"الإخصاب في الطيور يكون:",o:["خارجياً","داخلياً","ذاتياً","لا يوجد"],a:1},
+      {id:18,t:"mcq",q:"من خصائص الثدييات وجود:",o:["الريش والمخالب","القشور","الشعر والغدد اللبنية المنتجة للحليب عند الإناث","الغشاء الرامش"],a:2},
+      {id:19,t:"mcq",q:"يتكون الشعر من بروتين:",o:["الكولاجين","الكيراتين","الجليكوجين","السليلوز"],a:1},
+      {id:20,t:"mcq",q:"الثدييات من ذوات الدم:",o:["البارد","الحار","المتغير","المتوسط"],a:1},
+      {id:21,t:"mcq",q:"التنفس في الثدييات يكون عن طريق:",o:["الخياشيم","الجلد","الرئتين","القصيبات"],a:2},
+      {id:22,t:"mcq",q:"قشرة المخ مسؤولة عن:",o:["الاتزان","الوعي والذاكرة والقدرة على التعلم","تنقية الدم","التنفس"],a:1},
+      {id:23,t:"mcq",q:"المخيخ مسؤول عن:",o:["الاتزان وتنسيق الحركة","الوعي والذاكرة","الشم","الهضم"],a:0},
+      {id:24,t:"mcq",q:"المشيمة هي:",o:["غشاء للعين","وحدة بناء البروتين","عضو يوفر الغذاء والأكسجين ويتخلص من فضلات الجنين","كربوهيدرات"],a:2},
+      {id:25,t:"mcq",q:"ما هي الكربوهيدرات؟",o:["أحماض أمينية","مركبات عضوية تتكوّن من الكربون والهيدروجين والأكسجين","زوائد كيراتينية","نيتروجين فقط"],a:1},
+      {id:26,t:"mcq",q:"السكريات الأحادية هي:",o:["أبسط أنواع الكربوهيدرات مثل الجلوكوز والفركتوز","سكروز","سليلوز","بروتينات"],a:0},
+      {id:27,t:"mcq",q:"السكريات الثنائية:",o:["أبسط الأنواع","ارتباط اثنين من السكريات الأحادية مثل المالتوز والسكروز واللاكتوز","تخزن الطاقة مثل الجليكوجين","أحماض أمينية"],a:1},
+      {id:28,t:"mcq",q:"السكريات العديدة:",o:["جلوكوز","مالتوز","سلسلة من السكريات الأحادية وتخزن الطاقة مثل الجليكوجين والسليلوز","أحادية"],a:2},
+      {id:29,t:"mcq",q:"وحدة بناء البروتينات هي:",o:["سكريات أحادية","الأحماض الأمينية وعددها 20","نفرونات","كربونات الكالسيوم"],a:1},
+      {id:30,t:"mcq",q:"تقسم عملية البناء الضوئي إلى:",o:["داخلية وخارجية","ضوئية ولا ضوئية","أحادية وثنائية","هوائية ولا هوائية"],a:1},
+      {id:31,t:"mcq",q:"الطاقة هي:",o:["مادة تفنى","القدرة على إنجاز الشغل وهي لا تفنى بل تتحول","مركب عضوي","تبادل غازات"],a:1},
+      {id:32,t:"tf",q:"اللافقاريات الحبلية ليس لها عمود فقري.",o:["صح","خطأ"],a:0},
+      {id:33,t:"essay",q:"عدّد طوائف الفقاريات (5 طوائف).",ans:"الأسماك، البرمائيات، الزواحف، الطيور، الثدييات."},
+      {id:34,t:"essay",q:"اذكر أنواع القشور في الأسماك.",ans:"المشطية، القرصية، الصفائحية، المعينية."},
+      {id:35,t:"essay",q:"علل: تسمية البرمائيات بهذا الاسم.",ans:"لأنها تعيش في اليابسة والماء."},
+      {id:36,t:"essay",q:"ما هي أنواع الريش في الطيور؟",ans:"الريش المحيطي، والريش الزغبي."},
+      {id:37,t:"essay",q:"علل: ليس للطيور مثانة بولية.",ans:"لتخفيف الوزن وتسهيل الطيران."},
+      {id:38,t:"essay",q:"ما هي وظائف الشعر في الثدييات؟",ans:"العزل، التخفي، الإحساس، مقاومة الماء، التواصل، الدفاع."},
+      {id:39,t:"essay",q:"تنقسم الثدييات بحسب طريقة تغذيتها إلى:",ans:"آكلات الحشرات، آكلات الأعشاب، آكلات اللحوم، القارتة."},
+      {id:40,t:"essay",q:"كيف يتم التلقيح في الأزهار؟",ans:"بواسطة الحيوانات، والرياح، والتلقيح الذاتي."},
+      {id:41,t:"essay",q:"اذكر نتائج التكاثر في النباتات.",ans:"نمو البذور، انتشار البذور، إنبات البذور."},
+      {id:42,t:"essay",q:"ممّ تتركب الزهرة؟",ans:"السبلة، البتلة، الكربلة، السداة."},
+      {id:43,t:"essay",q:"اذكر أنواع الكربوهيدرات.",ans:"السكريات الأحادية، السكريات الثنائية، السكريات العديدة."},
+      {id:44,t:"essay",q:"تضم المواد العضوية:",ans:"1- الدهون، 2- البروتينات، 3- الكربوهيدرات، 4- الأحماض النووية."},
+      {id:45,t:"essay",q:"المادة العضوية:",ans:"هي المركبات التي تحتوي على عنصر الكربون."}
+    ];
+
+    const STORAGE_KEY = "bio_quiz_answers_v1";
+    let questions = [...RAW_Q];
+    let filter = "all";
+    let checked = false;
+    let answers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let openedEssays = {};
+
+    const quizEl = document.getElementById("quiz");
+    const toastEl = document.getElementById("toast");
+
+    const typeLabel = { mcq: "اختيار من متعدد", tf: "صح وخطأ", essay: "مقالي / تعداد" };
+
+    function showToast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function updateProgress(){
+      const answeredCount = RAW_Q.filter(q =>
+        q.o ? answers[q.id] !== undefined : Boolean(openedEssays[q.id])
+      ).length;
+      const pct = Math.round((answeredCount / RAW_Q.length) * 100);
+      document.getElementById("progFill").style.width = pct + "%";
+      document.getElementById("progText").textContent = `تم حل ${answeredCount} / ${RAW_Q.length}`;
+    }
+
+    function render(){
+      quizEl.innerHTML = "";
+      const visible = questions.filter(q => filter === "all" || q.t === filter);
+
+      visible.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.style.animationDelay = Math.min(idx * 22, 260) + "ms";
+
+        const head = document.createElement("div");
+        head.className = "q-head";
+        head.innerHTML = `<span class="q-num">سؤال ${item.id}</span><span class="q-type">${typeLabel[item.t]}</span>`;
+
+        const qText = document.createElement("p");
+        qText.className = "q-text";
+        qText.textContent = item.q;
+
+        card.append(head, qText);
+
+        if (item.o) {
+          const opts = document.createElement("div");
+          opts.className = "opts";
+          const picked = answers[item.id];
+
+          item.o.forEach((opt, i) => {
+            const lbl = document.createElement("label");
+            lbl.className = "opt";
+            if (checked) {
+              if (i === item.a) lbl.classList.add("is-correct");
+              else if (picked === i) lbl.classList.add("is-wrong");
+            }
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "q_" + item.id;
+            radio.checked = picked === i;
+            radio.addEventListener("change", () => {
+              answers[item.id] = i;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+              checked = false;
+              render();
+            });
+            const span = document.createElement("span");
+            span.textContent = opt;
+            lbl.append(radio, span);
+            opts.appendChild(lbl);
+          });
+          card.appendChild(opts);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "essay-btn";
+          const isOpen = Boolean(openedEssays[item.id]);
+          btn.textContent = isOpen ? "إخفاء الإجابة النموذجية" : "إظهار الإجابة النموذجية";
+
+          const box = document.createElement("div");
+          box.className = "ans-box" + (isOpen ? " open" : "");
+          box.innerHTML = `<div class="ans-inner"><div class="ans-content">${item.ans}</div></div>`;
+
+          btn.addEventListener("click", () => {
+            openedEssays[item.id] = !openedEssays[item.id];
+            render();
+          });
+          card.append(btn, box);
+        }
+
+        quizEl.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        filter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      checked = true;
+      let score = 0;
+      const objQs = RAW_Q.filter(q => q.o);
+      objQs.forEach(q => { if (answers[q.id] === q.a) score++; });
+      document.getElementById("scoreVal").textContent = `${score} / ${objQs.length}`;
+      render();
+      showToast(`تم التصحيح: ${score} من ${objQs.length}`);
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+      }
+      render();
+      showToast("تم خلط ترتيب الأسئلة");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      answers = {};
+      openedEssays = {};
+      checked = false;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("scoreVal").textContent = "0 / 32";
+      render();
+      showToast("تمت إعادة ضبط الاختبار");
+    });
+
+    render();
+  </script>
+</body>
+</html>
