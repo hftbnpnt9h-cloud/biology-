@@ -3,135 +3,58 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>اختبار تحديد الأحياء</title>
+  <title>اختبار تحديد الأحياء — تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#f6f7fb;color:#111827;margin:0;padding:24px}
-    .wrap{max-width:860px;margin:0 auto}
-    .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px;margin-bottom:14px}
-    .bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-    button{border:1px solid #d1d5db;background:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600}
-    button.active{background:#111827;color:#fff;border-color:#111827}
-    .opt{display:block;padding:8px 10px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer}
-    .ans{display:none;margin-top:10px;padding:10px;background:#f0fdf4;border-radius:8px;color:#14532d}
-    .ans.show{display:block}
-    .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      <div class="meta">
-        <h1 style="margin:0;font-size:22px">اختبار تحديد الأحياء</h1>
-        <div id="score">الدرجة: 0 / 32 (موضوعي)</div>
-      </div>
-      <div class="bar">
-        <button class="active" data-filter="all">الكل (45)</button>
-        <button data-filter="mcq">اختيار من متعدد (31)</button>
-        <button data-filter="tf">صح وخطأ (1)</button>
-        <button data-filter="essay">مقالي (13)</button>
-        <button id="checkBtn" style="margin-right:auto;background:#0f766e;color:#fff;border-color:#0f766e">تصحيح</button>
-      </div>
-    </div>
-    <div id="quiz"></div>
-  </div>
-  <script>
-    const Q = [
-      {id:1,t:"mcq",q:"ما تركيب جسم شوكيات الجلد؟",o:["هيكل خارجي من الكيتين","هيكل داخلي يتكون من كربونات الكالسيوم","عمود فقري غضروفي","قشور معينية"],a:1},
-      {id:2,t:"mcq",q:"من خصائص الفقاريات: العضلات تستند على:",o:["الغشاء الرامش","الحبل العصبي","العمود الفقري","الهيكل الخارجي"],a:2},
-      {id:3,t:"mcq",q:"ما هو العرف العصبي في الفقاريات؟",o:["وحدة تنقية داخل الكلية","مجموعة من الخلايا تتكون من الحبل العصبي في الفقاريات","غشاء رقيق على جانب الرأس","زوائد نمو متخصصة من الجلد"],a:1},
-      {id:4,t:"mcq",q:"من خصائص الأسماك أن لها فكوكاً تستخدمها في:",o:["السباحة والتوازن","التنفس وتبادل الغازات","التغذية والدفاع عن النفس","اكتشاف الحركة في الماء"],a:2},
-      {id:5,t:"mcq",q:"النفرون هو:",o:["عضو يوفر الغذاء والأكسجين للجنين","وحدة تنقية داخل الكلية تساعد على المحافظة على اتزان الماء والأملاح وتزيل الفضلات","غشاء يسمح بدخول الأكسجين","مجموعة خلايا في الحبل العصبي"],a:1},
-      {id:6,t:"mcq",q:"ما هي وظيفة جهاز الخط الجانبي في الأسماك؟",o:["تنقية الدم","سماع الأصوات","اكتشاف الحركة في الماء والمساعدة على التوازن","تخزين الطاقة"],a:2},
-      {id:7,t:"mcq",q:"من أمثلة الأسماك الغضروفية:",o:["السلمون","سمكة القرش","السردين","البلطي"],a:1},
-      {id:8,t:"mcq",q:"يغطي عيون الضفادع غشاء يسمى:",o:["غشاء الكوريون","غشاء الطبلة","الغشاء الرامش","المشيمة"],a:2},
-      {id:9,t:"mcq",q:"ما هو غشاء الطبلة؟",o:["غشاء يغطي العين","غشاء رقيق خارجي على جانب الرأس","غشاء يحيط بالقلب","وحدة تنقية"],a:1},
-      {id:10,t:"mcq",q:"ما هي وظيفة غشاء الطبلة؟",o:["سماع الأصوات","حماية العين","التنفس","التوازن"],a:0},
-      {id:11,t:"mcq",q:"ما هي وظيفة غشاء الكوريون؟",o:["تخفيف الوزن","يسمح بدخول الأكسجين ويحفظ السائل داخل البويضة","اكتشاف الحركة","العزل"],a:1},
-      {id:12,t:"mcq",q:"في الزواحف، الإخراج يكون عن طريق:",o:["الرئتين","المثانة","الكلى","الجلد"],a:2},
-      {id:13,t:"mcq",q:"تستطيع الأفاعي الشم عن طريق:",o:["الأنف فقط","لسانها","غشاء الطبلة","قشورها"],a:1},
-      {id:14,t:"mcq",q:"القلب في التماسيح مكون من:",o:["حجرتين","ثلاث حجرات","أربع حجرات","حجرة واحدة"],a:2},
-      {id:15,t:"mcq",q:"الريش في الطيور هو:",o:["عظام مجوفة","زوائد نمو متخصصة من الجلد مكونة من الكيراتين","غشاء رقيق","ألياف عضلية"],a:1},
-      {id:16,t:"mcq",q:"الإخراج في الطيور يكون عن طريق:",o:["المثانة البولية","الكلى","الرئتين","القانصة"],a:1},
-      {id:17,t:"mcq",q:"الإخصاب في الطيور يكون:",o:["خارجياً","داخلياً","ذاتياً","لا يوجد"],a:1},
-      {id:18,t:"mcq",q:"من خصائص الثدييات وجود:",o:["الريش والمخالب","القشور","الشعر والغدد اللبنية المنتجة للحليب عند الإناث","الغشاء الرامش"],a:2},
-      {id:19,t:"mcq",q:"يتكون الشعر من بروتين:",o:["الكولاجين","الكيراتين","الجليكوجين","السليلوز"],a:1},
-      {id:20,t:"mcq",q:"الثدييات من ذوات الدم:",o:["البارد","الحار","المتغير","المتوسط"],a:1},
-      {id:21,t:"mcq",q:"التنفس في الثدييات يكون عن طريق:",o:["الخياشيم","الجلد","الرئتين","القصيبات"],a:2},
-      {id:22,t:"mcq",q:"قشرة المخ مسؤولة عن:",o:["الاتزان","الوعي والذاكرة والقدرة على التعلم","تنقية الدم","التنفس"],a:1},
-      {id:23,t:"mcq",q:"المخيخ مسؤول عن:",o:["الاتزان وتنسيق الحركة","الوعي والذاكرة","الشم","الهضم"],a:0},
-      {id:24,t:"mcq",q:"المشيمة هي:",o:["غشاء للعين","وحدة بناء البروتين","عضو يوفر الغذاء والأكسجين ويتخلص من فضلات الجنين","كربوهيدرات"],a:2},
-      {id:25,t:"mcq",q:"ما هي الكربوهيدرات؟",o:["أحماض أمينية","مركبات عضوية تتكوّن من الكربون والهيدروجين والأكسجين","زوائد كيراتينية","نيتروجين فقط"],a:1},
-      {id:26,t:"mcq",q:"السكريات الأحادية هي:",o:["أبسط أنواع الكربوهيدرات مثل الجلوكوز والفركتوز","سكروز","سليلوز","بروتينات"],a:0},
-      {id:27,t:"mcq",q:"السكريات الثنائية:",o:["أبسط الأنواع","ارتباط اثنين من السكريات الأحادية مثل المالتوز والسكروز واللاكتوز","تخزن الطاقة مثل الجليكوجين","أحماض أمينية"],a:1},
-      {id:28,t:"mcq",q:"السكريات العديدة:",o:["جلوكوز","مالتوز","سلسلة من السكريات الأحادية وتخزن الطاقة مثل الجليكوجين والسليلوز","أحادية"],a:2},
-      {id:29,t:"mcq",q:"وحدة بناء البروتينات هي:",o:["سكريات أحادية","الأحماض الأمينية وعددها 20","نفرونات","كربونات الكالسيوم"],a:1},
-      {id:30,t:"mcq",q:"تقسم عملية البناء الضوئي إلى:",o:["داخلية وخارجية","ضوئية ولا ضوئية","أحادية وثنائية","هوائية ولا هوائية"],a:1},
-      {id:31,t:"mcq",q:"الطاقة هي:",o:["مادة تفنى","القدرة على إنجاز الشغل وهي لا تفنى بل تتحول","مركب عضوي","تبادل غازات"],a:1},
-      {id:32,t:"tf",q:"اللافقاريات الحبلية ليس لها عمود فقري.",o:["صح","خطأ"],a:0},
-      {id:33,t:"essay",q:"عدّد طوائف الفقاريات (5 طوائف).",ans:"الأسماك، البرمائيات، الزواحف، الطيور، الثدييات."},
-      {id:34,t:"essay",q:"اذكر أنواع القشور في الأسماك.",ans:"المشطية، القرصية، الصفائحية، المعينية."},
-      {id:35,t:"essay",q:"علل: تسمية البرمائيات بهذا الاسم.",ans:"لأنها تعيش في اليابسة والماء."},
-      {id:36,t:"essay",q:"ما هي أنواع الريش في الطيور؟",ans:"الريش المحيطي، والريش الزغبي."},
-      {id:37,t:"essay",q:"علل: ليس للطيور مثانة بولية.",ans:"لتخفيف الوزن وتسهيل الطيران."},
-      {id:38,t:"essay",q:"ما هي وظائف الشعر في الثدييات؟",ans:"العزل، التخفي، الإحساس، مقاومة الماء، التواصل، الدفاع."},
-      {id:39,t:"essay",q:"تنقسم الثدييات بحسب طريقة تغذيتها إلى:",ans:"آكلات الحشرات، آكلات الأعشاب، آكلات اللحوم، القارتة."},
-      {id:40,t:"essay",q:"كيف يتم التلقيح في الأزهار؟",ans:"بواسطة الحيوانات، والرياح، والتلقيح الذاتي."},
-      {id:41,t:"essay",q:"اذكر نتائج التكاثر في النباتات.",ans:"نمو البذور، انتشار البذور، إنبات البذور."},
-      {id:42,t:"essay",q:"ممّ تتركب الزهرة؟",ans:"السبلة، البتلة، الكربلة، السداة."},
-      {id:43,t:"essay",q:"اذكر أنواع الكربوهيدرات.",ans:"السكريات الأحادية، السكريات الثنائية، السكريات العديدة."},
-      {id:44,t:"essay",q:"تضم المواد العضوية:",ans:"1- الدهون، 2- البروتينات، 3- الكربوهيدرات، 4- الأحماض النووية."},
-      {id:45,t:"essay",q:"المادة العضوية:",ans:"هي المركبات التي تحتوي على عنصر الكربون."}
-    ];
-    let filter = "all";
-    const quizEl = document.getElementById("quiz");
-    function render(){
-      quizEl.innerHTML = "";
-      Q.filter(x => filter==="all" || x.t===filter).forEach(item=>{
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `<strong>${item.id}. ${item.q}</strong>`;
-        if(item.o){
-          item.o.forEach((opt,i)=>{
-            const lbl = document.createElement("label");
-            lbl.className = "opt";
-            lbl.innerHTML = `<input type="radio" name="q${item.id}" value="${i}"> ${opt}`;
-            card.appendChild(lbl);
-          });
-        }else{
-          const btn = document.createElement("button");
-          btn.textContent = "إظهار الإجابة النموذجية";
-          btn.style.marginTop = "10px";
-          const ans = document.createElement("div");
-          ans.className = "ans";
-          ans.textContent = item.ans;
-          btn.onclick = ()=> ans.classList.toggle("show");
-          card.append(btn, ans);
-        }
-        quizEl.appendChild(card);
-      });
+    :root{
+      --bg:#0b1210;
+      --bg-2:#101c18;
+      --card:rgba(20, 34, 29, 0.82);
+      --card-solid:#14221d;
+      --border:rgba(110, 231, 183, 0.16);
+      --text:#ecfdf5;
+      --muted:#94a3b8;
+      --accent:#10b981;
+      --accent-2:#34d399;
+      --accent-soft:rgba(16,185,129,0.14);
+      --ok:#22c55e;
+      --ok-bg:rgba(34,197,94,0.15);
+      --bad:#ef4444;
+      --bad-bg:rgba(239,68,68,0.15);
+      --shadow:0 18px 45px rgba(0,0,0,0.35);
     }
-    document.querySelectorAll("[data-filter]").forEach(b=>{
-      b.onclick = ()=>{
-        document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
-        b.classList.add("active");
-        filter = b.dataset.filter;
-        render();
-      };
-    });
-    document.getElementById("checkBtn").onclick = ()=>{
-      let score = 0, total = 0;
-      Q.filter(x=>x.o).forEach(item=>{
-        total++;
-        const sel = document.querySelector(`input[name="q${item.id}"]:checked`);
-        const labels = [...document.querySelectorAll(`input[name="q${item.id}"]`)].map(i=>i.parentElement);
-        labels.forEach((l,idx)=>{
-          l.style.background = idx===item.a ? "#dcfce7" : (sel && Number(sel.value)===idx ? "#fee2e2" : "");
-        });
-        if(sel && Number(sel.value)===item.a) score++;
-      });
-      document.getElementById("score").textContent = `الدرجة: ${score} / ${total} (موضوعي)`;
-    };
-    render();
-  </script>
-</body>
-</html>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Cairo',system-ui,-apple-system,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 85% -5%, rgba(16,185,129,0.22), transparent 60%),
+        radial-gradient(700px 450px at 10% 15%, rgba(5,150,105,0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      min-height:100vh;
+      padding:24px 16px 64px;
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(167,243,208,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167,243,208,0.035) 1px, transparent 1px);
+      background-size:32px 32px;
+      mask-image:radial-gradient(ellipse at center, #000 35%, transparent 85%);
+    }
+    .wrap{max-width:920px;margin:0 auto;position:relative;z-index:1}
+
+    /* Sticky Top Progress */
+    .progress-wrap{
+      position:sticky;top:0;z-index:3
+
+    
